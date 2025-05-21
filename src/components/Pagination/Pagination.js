@@ -1,12 +1,47 @@
 import React, {memo} from 'react'
 import {Link} from 'react-router-dom'
+import db from '../../utils/db.json'
+import { useState } from 'react'
+import { useEffect } from 'react'
+
 function Pagination(props) {
+
+
+const [count, setCount] = useState([])
+const [number, setNumber] = useState(0)
+
+useEffect(() => {
+  setCount(db.authors.length)
+  
+},[])
+
+useEffect(() => {
+console.log(props.pageItems)
+},[])
+
+useEffect(() => {
+  setNumber(count)
+})
+
   return (
     <nav aria-label="Page navigation example">
       <ul className="pagination justify-content-center pagination-lg p-4">
+
+        <li className="page-item">
+          <Link
+            className="page-link"
+            to={`/${
+              1
+            }`}
+          >
+            First Page
+          </Link>
+          
+        </li>
+        
         <li
           className={`page-item ${
-            props.pageNo === 1 || props.pageNo === 0 || isNaN(props.pageNo)
+            props.pageNo === 1 || isNaN(props.pageNo)
               ? 'disabled'
               : ''
           }`}
@@ -32,8 +67,20 @@ function Pagination(props) {
               isNaN(props.pageNo) || props.pageNo === 0 ? '2' : props.pageNo + 1
             }`}
           >
-            Next
+            next
           </Link>
+          
+        </li>
+        <li className="page-item">
+          <Link
+            className="page-link"
+            to={`/${
+             parseInt(count / props.pageItems)
+            }`}
+          >
+            Last page
+          </Link>
+          
         </li>
       </ul>
     </nav>

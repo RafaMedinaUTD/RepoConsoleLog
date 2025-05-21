@@ -7,12 +7,15 @@ import Pagination from '../../components/Pagination/Pagination'
 import Footer from '../../components/Footer/Footer'
 import NavigationBar from '../../components/NavBar/NavigationBar'
 import db from '../../utils/db.json'
+// import Usercontext from '../../Context/Context'
+
 
 const initialUsers = {
   loading: true,
   users: [],
   error: '',
   pageNo: 1,
+  pageItems: 18
 }
 
 const reducer = (state, action) => {
@@ -40,8 +43,8 @@ function Body({match}) {
   const [state, dispatchState] = useReducer(reducer, initialUsers)
 
   useEffect(() => {
-    let startIndex = ((match.params.pageNo || 1) - 1) * 18
-    const data = db.authors.slice(startIndex, startIndex + 18)
+    let startIndex = ((match.params.pageNo || 1) - 1) * initialUsers.pageItems
+    const data = db.authors.slice(startIndex, startIndex + initialUsers.pageItems)
     dispatchState({
       type: 'FETCH_SUCCESS',
       payload: data,
@@ -54,7 +57,7 @@ function Body({match}) {
   return (
     <div>
       <Container>
-        {/* It is usefull when we fetch data from server */}
+        
         {state.error !== '' ? (
           <h1 className="text-center">{state.error}</h1>
         ) : (
@@ -69,15 +72,23 @@ function Body({match}) {
           {state.users.map(user => {
             return (
               <Col key={user.id} md={4} sm={6} xs={12}>
-                <Card
-                  name={`${user.firstName} ${user.lastName}`}
+                <Card 
+                name={`${user.firstName} ${user.lastName}`}
                   id={user.id}
+                  img={user.numLikes}
+                  
+                  
                 />
+                 
+                
+                  
+                  
+                
               </Col>
             )
           })}
         </Row>
-        <Pagination page="/" pageNo={state.pageNo} />
+        <Pagination page="/" pageNo={state.pageNo} pageItems={initialUsers.pageItems}/>
       </Container>
     </div>
   )

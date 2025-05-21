@@ -1,32 +1,60 @@
 import React, {memo} from 'react'
 import {Link} from 'react-router-dom'
+import CloudsImage from '../../Images/Clouds2.jpeg';
+import { useState } from 'react';
+
 
 function Card(props) {
+
+  const[hover, setHover] = useState(false)
+
+  const buttonStyle = {
+    backgroundColor: hover ? '#0530ad' : '#0071c5',
+    color: 'white',
+  fontWeight: 'bold',
+  transition: 'backgroundColor 0.3s ease',
+  }
+
   return (
     <div
       className="card specialCard mx-auto"
+      
       style={{
         width: '18rem',
         padding: '20px',
-        backgroundColor: 'rgb(246,246,246)',
+        backgroundImage: `url(${CloudsImage})`,
+    backgroundSize: 'cover',
+    backgroundRepeat: 'no-repeat',
+    backgroundPosition: 'center',
+    width: '100%',
+    height: '190px',
         border: 'none',
         margin: '15px',
       }}
+ 
     >
-      <img
-        src={`https://joeschmoe.io/api/v1/${props.name}`}
+      
+      {/* <img
         className="card-img-top"
-        alt="..."
-      />
+        
+        alt="Error loading Image"
+        style={{color: "red", fontSize: '0.6rem'}}
+      /> */}
       <div className="card-body text-center">
-        <h5 className="card-title text-black-50">{props.name}</h5>
-
+        <h5 className="abc" style={{color: 'white', fontWeight: "bolder", fontFamily: "cursive", backgroundColor: '#478559'}}><b>{props.name}</b></h5>
         <Link
           className="btn btn-primary text-white font-weight-bold"
           to={`/Profile/${props.id}`}
           id={props.id}
+          
+          style={buttonStyle}
+          onMouseEnter={() => setHover(true)}
+            onMouseLeave={() => setHover(false)}
+            
+            
+          
         >
-          Click to view Profile
+          View Profile
         </Link>
       </div>
     </div>

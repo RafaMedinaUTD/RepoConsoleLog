@@ -4,10 +4,11 @@
         "id": "0",
         "firstName": "Delpha",
         "lastName": "Crist",
-        "phone": "601.541.8797 x028",
+        "phone": "+91 998838349302",
         "numPosts": 5,
         "numComments": 24,
-        "numLikes": 59
+        "numLikes": 59,
+        "post": 1
     }, {
         "id": "1",
         "firstName": "Amya",
@@ -15,7 +16,8 @@
         "phone": "1-786-750-3145",
         "numPosts": 15,
         "numComments": 27,
-        "numLikes": 49
+        "numLikes": 49,
+        "post": 2
     }, {
         "id": "2",
         "firstName": "Santina",
@@ -23,7 +25,8 @@
         "phone": "(508) 259-5189 x5138",
         "numPosts": 11,
         "numComments": 18,
-        "numLikes": 52
+        "numLikes": 52,
+        "post": 3
     }, {
         "id": "3",
         "firstName": "Maximillia",
@@ -31,7 +34,8 @@
         "phone": "555.177.0176",
         "numPosts": 12,
         "numComments": 18,
-        "numLikes": 49
+        "numLikes": 49,
+        "post": 4
     }, {
         "id": "4",
         "firstName": "Bianka",
